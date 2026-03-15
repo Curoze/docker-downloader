@@ -1,7 +1,7 @@
 name: Download Docker Images
 
 on:
-  workflow_dispatch: # Agar kamu bisa klik tombol "Run" secara manual
+  workflow_dispatch:
 
 jobs:
   build:
@@ -9,13 +9,11 @@ jobs:
     steps:
       - name: Pull and Save Images
         run: |
-          # Ambil image dari Docker Hub
           docker pull node:20-alpine
-          docker pull python:3.11-slim
+          docker pull python:3.11
           
-          # Simpan menjadi file tar
           docker save -o node_alpine.tar node:20-alpine
-          docker save -o python_slim.tar python:3.11-slim
+          docker save -o python_311.tar python:3.11
           
       - name: Upload Artifacts
         uses: actions/upload-artifact@v4
@@ -23,4 +21,4 @@ jobs:
           name: docker-images-offline
           path: |
             node_alpine.tar
-            python_slim.tar
+            python_311.tar
